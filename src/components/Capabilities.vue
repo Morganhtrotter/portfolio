@@ -64,6 +64,7 @@ const groups = [
             'Adobe Experience Manager',
             'Jenkins',
             'GitHub Actions CI/CD',
+            'Cloudflare',
         ],
     },
 ]

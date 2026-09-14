@@ -68,7 +68,7 @@ const projects = [
         headline: 'Cut manual signal-timing review to a visual delay map',
         outcome:
             'D3.js visualization of SFMTA K-Line vehicle movement, built from a historical snapshot of 511.org data, surfacing where inbound trains lose the most time at intersections.',
-        tags: ['Vue 3', 'D3.js', 'Node.js', 'GitHub Actions'],
+        tags: ['Vue 3', 'React', 'D3.js', 'Node.js', 'GitHub Actions'],
         demoUrl: 'https://mtrotterte.github.io/line-graph-sfmta/',
         repoUrl: 'https://github.com/MtrotterTE/line-graph-sfmta',
     },

@@ -4,6 +4,7 @@ import Hero from './components/Hero.vue'
 import WorkGrid from './components/WorkGrid.vue'
 import Capabilities from './components/Capabilities.vue'
 import About from './components/About.vue'
+import ArchiveGrid from './components/ArchiveGrid.vue'
 import Contact from './components/Contact.vue'
 </script>
 
@@ -14,6 +15,7 @@ import Contact from './components/Contact.vue'
     <WorkGrid />
     <Capabilities />
     <About />
+    <ArchiveGrid />
     <Contact />
   </main>
 </template>
