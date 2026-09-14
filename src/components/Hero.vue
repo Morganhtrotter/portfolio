@@ -15,9 +15,11 @@
           Front-End Engineer &amp; Rapid Experimentation Programmer
         </p>
         <p class="proof">
-          5+ years shipping production UI for Williams Sonoma and building D3.js
-          transit-data pipelines at Turner Engineering — turning raw signal and GPS data
-          into interfaces people can actually read.
+          5+ years shipping production UI for Williams Sonoma, where I build and ship A/B
+          tests through Adobe Target with analytics, creative, brand, engineering, and
+          merchant teams, plus a 9-month stint building D3.js transit-data pipelines at
+          Turner Engineering, turning raw signal and GPS data into interfaces people can
+          actually read.
         </p>
         <div class="ctas">
           <a

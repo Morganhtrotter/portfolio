@@ -65,12 +65,24 @@ const projects = [
         mark: 'K-LINE · SFMTA',
         image: kLineImage,
         kicker: 'Freelance — Turner Engineering',
-        headline: 'Cut manual signal-timing review to a live delay map',
+        headline: 'Cut manual signal-timing review to a visual delay map',
         outcome:
-            'Real-time D3.js visualization of SFMTA K-Line vehicle movement — polling 511.org every 5s to surface where inbound trains lose the most time at intersections.',
+            'D3.js visualization of SFMTA K-Line vehicle movement, built from a historical snapshot of 511.org data, surfacing where inbound trains lose the most time at intersections.',
         tags: ['Vue 3', 'D3.js', 'Node.js', 'GitHub Actions'],
         demoUrl: 'https://mtrotterte.github.io/line-graph-sfmta/',
         repoUrl: 'https://github.com/MtrotterTE/line-graph-sfmta',
+    },
+    {
+        title: 'climate-change',
+        mark: 'GHG · WORLD MAP',
+        image: climateImage,
+        kicker: 'Personal Project',
+        headline: 'Built a multi-dataset toolkit for understanding global warming',
+        outcome:
+            'Climate change is widely acknowledged, but its scale and distribution are harder to grasp. This site brings together multiple datasets, chart types, and interactive figures to help viewers build a clearer, more concrete understanding of global warming and its impacts.',
+        tags: ['D3.js', 'GeoJSON', 'SVG'],
+        demoUrl: 'https://morganhtrotter.github.io/climate-change/',
+        repoUrl: 'https://github.com/Morganhtrotter/climate-change',
     },
     {
         title: 'co2',
@@ -79,22 +91,10 @@ const projects = [
         kicker: 'UCSC Capstone',
         headline: 'Made 50 years of global CO2 data explorable in one view',
         outcome:
-            'Interactive bubble-chart dashboard over Global Carbon Atlas data — year-over-year comparison mode with color-coded emission deltas by country and continent.',
+            'Built as I was learning D3.js for this capstone course. This bubble-chart dashboard over Global Carbon Atlas data supports year-over-year comparison, with color-coded emission deltas by country and continent.',
         tags: ['D3.js', 'Express', 'SVG'],
         demoUrl: 'https://morganhtrotter.github.io/co2page/',
         repoUrl: 'https://github.com/Morganhtrotter/co2page',
-    },
-    {
-        title: 'climate-change',
-        mark: 'GHG · WORLD MAP',
-        image: climateImage,
-        kicker: 'Personal Project',
-        headline: 'Turned a global emissions dataset into a year-by-year, gas-by-gas map',
-        outcome:
-            'Choropleth of national greenhouse-gas emissions from PRIMAP-hist (Kyoto basket, AR5 GWP100) — animated year slider, per-gas breakdown on hover, plus live continent and top-5 country rankings.',
-        tags: ['D3.js', 'GeoJSON', 'SVG'],
-        demoUrl: 'https://morganhtrotter.github.io/climate-change/',
-        repoUrl: 'https://github.com/Morganhtrotter/climate-change',
     },
 ]
 </script>

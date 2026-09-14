@@ -32,9 +32,29 @@
             <span class="company">{{ job.company }}</span>
             <span class="title">{{ job.title }}</span>
           </div>
-          <p class="summary">
+          <p
+            v-if="job.summary"
+            class="summary"
+          >
             {{ job.summary }}
           </p>
+          <ul
+            v-if="job.roles"
+            class="sub-roles"
+          >
+            <li
+              v-for="role in job.roles"
+              :key="role.title"
+            >
+              <div class="sub-role-line">
+                <span class="sub-title">{{ role.title }}</span>
+                <span class="sub-dates">{{ role.dates }}</span>
+              </div>
+              <p class="summary">
+                {{ role.summary }}
+              </p>
+            </li>
+          </ul>
         </li>
       </ul>
     </div>
@@ -45,10 +65,22 @@
 const experience = [
     {
         company: 'Williams Sonoma',
-        title: 'Front-End Web Developer',
+        title: 'Front-End Developer',
         dates: 'Apr 2021 — Present',
-        summary:
-            'Scalable CSS and vanilla JS across a multi-brand e-commerce platform, working daily with design, product, and back-end engineering.',
+        roles: [
+            {
+                title: 'Rapid Experimentation Team',
+                dates: 'May 2026 — Present',
+                summary:
+                    'Build and ship A/B tests via Adobe Target across a multi-brand e-commerce platform, partnering with analytics, creative, brand, engineering, and merchant teams.',
+            },
+            {
+                title: 'Brand Front End Developer',
+                dates: 'Apr 2021 — Present',
+                summary:
+                    'Scalable CSS and vanilla JS across a multi-brand e-commerce platform, working daily with design, product, and back-end engineering.',
+            },
+        ],
     },
     {
         company: 'Turner Engineering',
@@ -142,6 +174,52 @@ const experience = [
     color: var(--muted);
     max-width: 60ch;
     margin: 0;
+}
+
+.sub-roles {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0 0 0 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.sub-roles li {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.sub-roles li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+}
+
+.sub-roles li:last-child {
+    border-bottom: none;
+}
+
+.sub-role-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.sub-dates {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.sub-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink);
 }
 
 @media (max-width: 46rem) {
