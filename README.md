@@ -7,3 +7,4 @@ Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://
 ## TODO
 
 - [ ] Redesign: add a D3 effect after the home screen. Parked while the home screen's type and colour are settled. Candidates so far are in `redesign-mockups/art/` (abstract force-driven pieces) and `redesign-mockups/words/` (balls falling into words, including a button-driven version).
+- [ ] Add Cloudflare Web Analytics to track views on the live site. It works with the current GitHub Pages hosting through a small script tag, so it doesn't depend on moving to Cloudflare Pages.
