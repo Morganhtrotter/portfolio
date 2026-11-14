@@ -10,18 +10,23 @@ import epsteinEdImage from './assets/epstein-ed-screenshot.jpg'
 const resume = '/resume.pdf'
 
 export const nav = {
-    name: 'Morgan Trotter',
     links: [
         { label: 'Work', href: '#work' },
         { label: 'About', href: '#about' },
         { label: 'Contact', href: '#contact' },
-        { label: 'Résumé ↓', href: resume, external: true },
+        { label: 'Résumé', href: resume, external: true },
     ],
 }
 
-export const hero = {
+// The first screen. The title is three parts, each a list of lines; it is set in capitals by CSS.
+export const home = {
+    title: [['Front-End', 'Web Developer &'], ['Design Engineer'], ['With a passion', 'for data']],
+    side: 'Morgan Trotter — San Francisco, CA',
+}
+
+// What used to be the hero, now directly below the first screen.
+export const intro = {
     eyebrow: 'Available for select freelance & full-time roles',
-    title: ['Front-End Web Developer,', 'Data Visualization Specialist.'],
     role: 'Front-End Engineer & Rapid Experimentation Programmer',
     proof: '5+ years shipping production UI for Williams Sonoma, where I build and ship A/B tests through Adobe Target with analytics, creative, brand, engineering, and merchant teams, plus a 9-month stint building D3.js transit-data pipelines at Turner Engineering, turning raw signal and GPS data into interfaces people can actually read.',
     ctas: [

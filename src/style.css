@@ -79,11 +79,3 @@ button {
     padding-left: var(--gutter);
     padding-right: var(--gutter);
 }
-
-#hero,
-#work,
-#about,
-#archive,
-#contact {
-    scroll-margin-top: 4.5rem;
-}

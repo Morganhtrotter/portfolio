@@ -1,22 +1,16 @@
 <template>
-    <section id="hero" class="section hero">
-        <p class="eyebrow">{{ hero.eyebrow }}</p>
+    <section id="intro" class="section intro">
+        <p class="eyebrow">{{ intro.eyebrow }}</p>
 
-        <h1>
-            <template v-for="(line, i) in hero.title" :key="line"
-                ><br v-if="i" />{{ line }}</template
-            >
-        </h1>
-
-        <div class="hero-body">
-            <div class="hero-primary">
-                <p class="role">{{ hero.role }}</p>
+        <div class="intro-body">
+            <div class="intro-primary">
+                <p class="role">{{ intro.role }}</p>
                 <p class="proof">
-                    {{ hero.proof }}
+                    {{ intro.proof }}
                 </p>
                 <div class="ctas">
                     <a
-                        v-for="cta in hero.ctas"
+                        v-for="cta in intro.ctas"
                         :key="cta.label"
                         :href="cta.href"
                         :target="cta.external ? '_blank' : null"
@@ -28,7 +22,7 @@
             </div>
 
             <dl class="stat-col">
-                <div v-for="stat in hero.stats" :key="stat.label">
+                <div v-for="stat in intro.stats" :key="stat.label">
                     <dt>{{ stat.label }}</dt>
                     <dd>{{ stat.value }}</dd>
                 </div>
@@ -36,7 +30,7 @@
         </div>
 
         <ul class="credibility">
-            <li v-for="item in hero.credibility" :key="item.label">
+            <li v-for="item in intro.credibility" :key="item.label">
                 <span>{{ item.label }}</span> {{ item.value }}
             </li>
         </ul>
@@ -44,12 +38,12 @@
 </template>
 
 <script setup>
-import { hero } from '../content'
+import { intro } from '../content'
 </script>
 
 <style scoped>
-.hero {
-    padding-top: clamp(2.5rem, 6vw, 4rem);
+.intro {
+    padding-top: var(--space-section);
 }
 
 .eyebrow {
@@ -73,23 +67,12 @@ import { hero } from '../content'
     flex: none;
 }
 
-h1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    line-height: 0.98;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-    margin: 0;
-    color: var(--ink);
-}
-
-.hero-body {
+.intro-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 16rem;
     gap: 3rem;
     align-items: end;
-    padding: 1.75rem 0 clamp(2rem, 6vw, 3.5rem);
+    padding: 0 0 clamp(2rem, 6vw, 3.5rem);
     border-bottom: 1px solid var(--line);
 }
 
@@ -190,7 +173,7 @@ h1 {
 }
 
 @media (max-width: 42rem) {
-    .hero-body {
+    .intro-body {
         grid-template-columns: 1fr;
     }
 

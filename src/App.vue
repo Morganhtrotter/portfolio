@@ -1,6 +1,7 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
-import Hero from './components/Hero.vue'
+import Home from './components/Home.vue'
+import Intro from './components/Intro.vue'
 import ProjectGrid from './components/ProjectGrid.vue'
 import Capabilities from './components/Capabilities.vue'
 import About from './components/About.vue'
@@ -11,7 +12,8 @@ import { work, archive } from './content'
 <template>
     <NavBar />
     <main>
-        <Hero />
+        <Home />
+        <Intro />
         <ProjectGrid :section="work" />
         <Capabilities />
         <About />
