@@ -1,43 +1,35 @@
 <template>
     <section id="contact" class="section contact">
         <div class="contact-head">
-            <h2>Contact</h2>
-            <p class="intro">
-                Open to freelance, contract, and full-time front-end roles — especially ones
-                involving data.
-            </p>
+            <h2>{{ contact.heading }}</h2>
+            <p class="intro">{{ contact.intro }}</p>
         </div>
 
-        <a href="mailto:morganhtrotter@gmail.com" class="primary-cta">
-            morganhtrotter@gmail.com
+        <a :href="`mailto:${contact.email}`" class="primary-cta">
+            {{ contact.email }}
             <span>→</span>
         </a>
 
         <ul class="secondary">
-            <li><a href="tel:+14158275549">(415) 827-5549</a></li>
-            <li>
+            <li v-for="link in contact.links" :key="link.href">
                 <a
-                    href="https://www.linkedin.com/in/morgan-trotter-15704216a/"
-                    target="_blank"
-                    rel="noopener"
-                    >LinkedIn</a
-                >
-            </li>
-            <li>
-                <a href="https://github.com/Morganhtrotter" target="_blank" rel="noopener"
-                    >GitHub</a
+                    :href="link.href"
+                    :target="link.external ? '_blank' : null"
+                    :rel="link.external ? 'noopener' : null"
+                    >{{ link.label }}</a
                 >
             </li>
         </ul>
 
         <div class="footer-row">
-            <span>Morgan Trotter — San Francisco, CA</span>
-            <span>Vue 3 + Vite</span>
+            <span v-for="line in contact.footer" :key="line">{{ line }}</span>
         </div>
     </section>
 </template>
 
-<script setup></script>
+<script setup>
+import { contact } from '../content'
+</script>
 
 <style scoped>
 .contact {

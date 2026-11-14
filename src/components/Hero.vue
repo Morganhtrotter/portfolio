@@ -1,54 +1,51 @@
 <template>
     <section id="hero" class="section hero">
-        <p class="eyebrow">Available for select freelance &amp; full-time roles</p>
+        <p class="eyebrow">{{ hero.eyebrow }}</p>
 
-        <h1>Front-End Web Developer,<br />Data Visualization Specialist.</h1>
+        <h1>
+            <template v-for="(line, i) in hero.title" :key="line"
+                ><br v-if="i" />{{ line }}</template
+            >
+        </h1>
 
         <div class="hero-body">
             <div class="hero-primary">
-                <p class="role">Front-End Engineer &amp; Rapid Experimentation Programmer</p>
+                <p class="role">{{ hero.role }}</p>
                 <p class="proof">
-                    5+ years shipping production UI for Williams Sonoma, where I build and ship A/B
-                    tests through Adobe Target with analytics, creative, brand, engineering, and
-                    merchant teams, plus a 9-month stint building D3.js transit-data pipelines at
-                    Turner Engineering, turning raw signal and GPS data into interfaces people can
-                    actually read.
+                    {{ hero.proof }}
                 </p>
                 <div class="ctas">
-                    <a href="#work" class="btn primary">View work &rarr;</a>
-                    <a href="#contact" class="btn secondary">Get in touch</a>
-                    <a href="/resume.pdf" target="_blank" rel="noopener" class="btn ghost"
-                        >Résumé &darr;</a
+                    <a
+                        v-for="cta in hero.ctas"
+                        :key="cta.label"
+                        :href="cta.href"
+                        :target="cta.external ? '_blank' : null"
+                        :rel="cta.external ? 'noopener' : null"
+                        :class="['btn', cta.kind]"
+                        >{{ cta.label }}</a
                     >
                 </div>
             </div>
 
             <dl class="stat-col">
-                <div>
-                    <dt>Years in production FE</dt>
-                    <dd>5+</dd>
-                </div>
-                <div>
-                    <dt>D3.js data pipelines shipped</dt>
-                    <dd>2</dd>
-                </div>
-                <div>
-                    <dt>Based</dt>
-                    <dd>SF</dd>
+                <div v-for="stat in hero.stats" :key="stat.label">
+                    <dt>{{ stat.label }}</dt>
+                    <dd>{{ stat.value }}</dd>
                 </div>
             </dl>
         </div>
 
         <ul class="credibility">
-            <li><span>Now</span> Williams Sonoma, Front-End Web Developer</li>
-            <li><span>Prior</span> Turner Engineering, Front-End &amp; Data Eng.</li>
-            <li><span>Stack</span> JavaScript &middot; D3.js &middot; CSS &middot; Vue 3</li>
-            <li><span>Based</span> San Francisco, CA</li>
+            <li v-for="item in hero.credibility" :key="item.label">
+                <span>{{ item.label }}</span> {{ item.value }}
+            </li>
         </ul>
     </section>
 </template>
 
-<script setup></script>
+<script setup>
+import { hero } from '../content'
+</script>
 
 <style scoped>
 .hero {

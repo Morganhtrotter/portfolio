@@ -1,12 +1,12 @@
 <template>
     <section class="section capabilities">
         <div class="cap-head">
-            <h2>Capabilities</h2>
-            <p class="intro">Grouped by what it's for, not how it sounds on a resume.</p>
+            <h2>{{ capabilities.heading }}</h2>
+            <p class="intro">{{ capabilities.intro }}</p>
         </div>
 
         <div class="cap-grid">
-            <div v-for="group in groups" :key="group.label" class="cap-group">
+            <div v-for="group in capabilities.groups" :key="group.label" class="cap-group">
                 <p class="label">
                     {{ group.label }}
                 </p>
@@ -21,44 +21,7 @@
 </template>
 
 <script setup>
-const groups = [
-    {
-        label: 'Frontend',
-        skills: [
-            'JavaScript (ES6+)',
-            'Vue 3',
-            'CSS3',
-            'React',
-            'HTML5',
-            'Rapid Experimentation',
-            'A/B Tests',
-            'Tailwind CSS',
-            'Design System',
-            'Responsive & Accessible UI',
-        ],
-    },
-    {
-        label: 'Data Visualization',
-        skills: ['D3.js', 'SVG', 'Algorithmic Data Binding', 'Time-Series Filtering'],
-    },
-    {
-        label: 'Tooling & Workflow',
-        skills: [
-            'Vite',
-            'Webpack',
-            'Node.js',
-            'Git & GitHub',
-            'ESLint',
-            'Prettier',
-            'Custom BASH Scripts',
-            'Adobe Target',
-            'Adobe Experience Manager',
-            'Jenkins',
-            'GitHub Actions CI/CD',
-            'Cloudflare',
-        ],
-    },
-]
+import { capabilities } from '../content'
 </script>
 
 <style scoped>

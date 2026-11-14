@@ -1,14 +1,14 @@
 <template>
-    <section id="work" class="section work">
-        <div class="work-head">
-            <h2>Featured work</h2>
+    <section :id="section.id" class="section projects">
+        <div class="projects-head">
+            <h2>{{ section.heading }}</h2>
             <span class="count"
-                >{{ projects.length.toString().padStart(2, '0') }} case studies</span
+                >{{ section.projects.length.toString().padStart(2, '0') }} case studies</span
             >
         </div>
 
-        <div class="work-grid">
-            <article v-for="project in projects" :key="project.title" class="work-card">
+        <div class="projects-grid">
+            <article v-for="project in section.projects" :key="project.title" class="project-card">
                 <div class="thumb" :style="{ backgroundImage: `url(${project.image})` }">
                     <span class="mark">{{ project.mark }}</span>
                 </div>
@@ -36,57 +36,19 @@
 </template>
 
 <script setup>
-import kLineImage from '../assets/K_Line_Inbound.png'
-import co2Image from '../assets/CO2_visual.png'
-import climateImage from '../assets/climate-change-world-map.png'
-
-const projects = [
-    {
-        title: 'k-line',
-        mark: 'K-LINE · SFMTA',
-        image: kLineImage,
-        kicker: 'Freelance — Turner Engineering',
-        headline: 'Cut manual signal-timing review to a visual delay map',
-        outcome:
-            'D3.js visualization of SFMTA K-Line vehicle movement, built from a historical snapshot of 511.org data, surfacing where inbound trains lose the most time at intersections.',
-        tags: ['Vue 3', 'React', 'D3.js', 'Node.js', 'GitHub Actions'],
-        demoUrl: 'https://mtrotterte.github.io/line-graph-sfmta/',
-        repoUrl: 'https://github.com/MtrotterTE/line-graph-sfmta',
-    },
-    {
-        title: 'climate-change',
-        mark: 'GHG · WORLD MAP',
-        image: climateImage,
-        kicker: 'Personal Project',
-        headline: 'Built a multi-dataset toolkit for understanding global warming',
-        outcome:
-            'Climate change is widely acknowledged, but its scale and distribution are harder to grasp. This site brings together multiple datasets, chart types, and interactive figures to help viewers build a clearer, more concrete understanding of global warming and its impacts.',
-        tags: ['D3.js', 'GeoJSON', 'SVG'],
-        demoUrl: 'https://morganhtrotter.github.io/climate-change/',
-        repoUrl: 'https://github.com/Morganhtrotter/climate-change',
-    },
-    {
-        title: 'co2',
-        mark: 'CO2 · UCSC',
-        image: co2Image,
-        kicker: 'UCSC Capstone',
-        headline: 'Made 50 years of global CO2 data explorable in one view',
-        outcome:
-            'Built as I was learning D3.js for this capstone course. This bubble-chart dashboard over Global Carbon Atlas data supports year-over-year comparison, with color-coded emission deltas by country and continent.',
-        tags: ['D3.js', 'Express', 'SVG'],
-        demoUrl: 'https://morganhtrotter.github.io/co2page/',
-        repoUrl: 'https://github.com/Morganhtrotter/co2page',
-    },
-]
+// One grid for both project lists (Featured work and Archive); the list is passed in from content.js.
+defineProps({
+    section: { type: Object, required: true },
+})
 </script>
 
 <style scoped>
-.work {
+.projects {
     padding-top: clamp(2rem, 5vw, 3rem);
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
-.work-head {
+.projects-head {
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -95,7 +57,7 @@ const projects = [
     margin-bottom: 1.5rem;
 }
 
-.work-head h2 {
+.projects-head h2 {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(1.4rem, 3vw, 1.9rem);
@@ -109,7 +71,7 @@ const projects = [
     color: var(--muted);
 }
 
-.work-grid {
+.projects-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
@@ -117,7 +79,7 @@ const projects = [
     border: 1px solid var(--line);
 }
 
-.work-card {
+.project-card {
     background: var(--surface);
     padding: 1.6rem;
     display: flex;
@@ -125,14 +87,14 @@ const projects = [
     gap: 0.9rem;
 }
 
-.work-card:last-child:nth-child(odd) {
+.project-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     flex-direction: row;
     align-items: stretch;
     gap: 1.75rem;
 }
 
-.work-card:last-child:nth-child(odd) .thumb {
+.project-card:last-child:nth-child(odd) .thumb {
     flex: 0 0 20rem;
     height: auto;
 }
@@ -143,17 +105,17 @@ const projects = [
     gap: 0.9rem;
 }
 
-.work-card:last-child:nth-child(odd) .card-body {
+.project-card:last-child:nth-child(odd) .card-body {
     flex: 1;
     min-width: 0;
 }
 
 @media (max-width: 46rem) {
-    .work-card:last-child:nth-child(odd) {
+    .project-card:last-child:nth-child(odd) {
         flex-direction: column;
     }
 
-    .work-card:last-child:nth-child(odd) .thumb {
+    .project-card:last-child:nth-child(odd) .thumb {
         flex: none;
         height: 9rem;
     }
@@ -190,7 +152,7 @@ const projects = [
     margin: 0;
 }
 
-.work-card h3 {
+.project-card h3 {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.15rem;
@@ -239,7 +201,7 @@ const projects = [
 }
 
 @media (max-width: 42rem) {
-    .work-grid {
+    .projects-grid {
         grid-template-columns: 1fr;
     }
 }

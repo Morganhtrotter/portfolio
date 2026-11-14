@@ -1,21 +1,21 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
 import Hero from './components/Hero.vue'
-import WorkGrid from './components/WorkGrid.vue'
+import ProjectGrid from './components/ProjectGrid.vue'
 import Capabilities from './components/Capabilities.vue'
 import About from './components/About.vue'
-import ArchiveGrid from './components/ArchiveGrid.vue'
 import Contact from './components/Contact.vue'
+import { work, archive } from './content'
 </script>
 
 <template>
     <NavBar />
     <main>
         <Hero />
-        <WorkGrid />
+        <ProjectGrid :section="work" />
         <Capabilities />
         <About />
-        <ArchiveGrid />
+        <ProjectGrid :section="archive" />
         <Contact />
     </main>
 </template>

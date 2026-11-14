@@ -1,24 +1,18 @@
 <template>
     <section id="about" class="section about">
         <div class="about-head">
-            <h2>About</h2>
+            <h2>{{ about.heading }}</h2>
         </div>
 
         <div class="about-body">
             <div class="copy">
-                <p>
-                    I'm a front-end developer based in San Francisco, working at the intersection of
-                    production UI and data visualization — I like the problems that only show up
-                    once real data hits a real interface.
-                </p>
-                <p>
-                    Outside of work I'm usually playing baseball, cooking, or out with my dog,
-                    Moose.
+                <p v-for="paragraph in about.paragraphs" :key="paragraph">
+                    {{ paragraph }}
                 </p>
             </div>
 
             <ul class="experience">
-                <li v-for="job in experience" :key="job.company">
+                <li v-for="job in about.experience" :key="job.company">
                     <div class="dates">
                         {{ job.dates }}
                     </div>
@@ -47,34 +41,7 @@
 </template>
 
 <script setup>
-const experience = [
-    {
-        company: 'Williams Sonoma',
-        title: 'Front-End Developer',
-        dates: 'Apr 2021 — Present',
-        roles: [
-            {
-                title: 'Rapid Experimentation Team',
-                dates: 'May 2026 — Present',
-                summary:
-                    'Build and ship A/B tests via Adobe Target across a multi-brand e-commerce platform, partnering with analytics, creative, brand, engineering, and merchant teams.',
-            },
-            {
-                title: 'Brand Front End Developer',
-                dates: 'Apr 2021 — Present',
-                summary:
-                    'Scalable CSS and vanilla JS across a multi-brand e-commerce platform, working daily with design, product, and back-end engineering.',
-            },
-        ],
-    },
-    {
-        company: 'Turner Engineering',
-        title: 'Front-End Developer & Data Engineer',
-        dates: 'Apr 2025 — Dec 2025',
-        summary:
-            'Vue 3 + D3.js applications modeling time savings from signal-synchronization; built the 511.org polling pipeline and GitHub Actions CI/CD behind it.',
-    },
-]
+import { about } from '../content'
 </script>
 
 <style scoped>

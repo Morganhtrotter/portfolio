@@ -1,14 +1,17 @@
 <template>
     <header class="nav-outer">
         <nav class="nav section">
-            <a href="#hero" class="name">Morgan Trotter</a>
+            <a href="#hero" class="name">{{ nav.name }}</a>
 
             <ul class="links">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li>
-                    <a href="/resume.pdf" target="_blank" rel="noopener" class="resume">Résumé ↓</a>
+                <li v-for="link in nav.links" :key="link.href">
+                    <a
+                        :href="link.href"
+                        :target="link.external ? '_blank' : null"
+                        :rel="link.external ? 'noopener' : null"
+                        :class="{ resume: link.external }"
+                        >{{ link.label }}</a
+                    >
                 </li>
             </ul>
 
@@ -24,18 +27,13 @@
         </nav>
 
         <ul v-if="isOpen" class="flyout">
-            <li>
-                <a href="#work" @click="isOpen = false">Work</a>
-            </li>
-            <li>
-                <a href="#about" @click="isOpen = false">About</a>
-            </li>
-            <li>
-                <a href="#contact" @click="isOpen = false">Contact</a>
-            </li>
-            <li>
-                <a href="/resume.pdf" target="_blank" rel="noopener" @click="isOpen = false"
-                    >Résumé ↓</a
+            <li v-for="link in nav.links" :key="link.href">
+                <a
+                    :href="link.href"
+                    :target="link.external ? '_blank' : null"
+                    :rel="link.external ? 'noopener' : null"
+                    @click="isOpen = false"
+                    >{{ link.label }}</a
                 >
             </li>
         </ul>
@@ -44,6 +42,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { nav } from '../content'
 
 const isOpen = ref(false)
 </script>
