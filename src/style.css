@@ -76,8 +76,6 @@ button {
 }
 
 .section {
-    max-width: var(--col-max);
-    margin: 0 auto;
     padding-left: var(--gutter);
     padding-right: var(--gutter);
 }
