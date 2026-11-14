@@ -6,7 +6,7 @@ import vue from 'eslint-plugin-vue'
 export default [
     // Ignore first (flat config style)
     {
-        ignores: ['dist/**', 'node_modules/**', '.husky/**'],
+        ignores: ['dist/**', 'node_modules/**', '.husky/**', 'redesign-mockups/**'],
     },
 
     js.configs.recommended,

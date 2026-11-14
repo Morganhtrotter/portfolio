@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Design mockups for the redesign: local only, not part of the site
+redesign-mockups/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
