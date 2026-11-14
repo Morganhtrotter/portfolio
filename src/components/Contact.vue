@@ -1,47 +1,40 @@
 <template>
-  <section
-    id="contact"
-    class="section contact"
-  >
-    <div class="contact-head">
-      <h2>Contact</h2>
-      <p class="intro">
-        Open to freelance, contract, and full-time front-end roles — especially ones
-        involving data.
-      </p>
-    </div>
+    <section id="contact" class="section contact">
+        <div class="contact-head">
+            <h2>Contact</h2>
+            <p class="intro">
+                Open to freelance, contract, and full-time front-end roles — especially ones
+                involving data.
+            </p>
+        </div>
 
-    <a
-      href="mailto:morganhtrotter@gmail.com"
-      class="primary-cta"
-    >
-      morganhtrotter@gmail.com
-      <span>→</span>
-    </a>
+        <a href="mailto:morganhtrotter@gmail.com" class="primary-cta">
+            morganhtrotter@gmail.com
+            <span>→</span>
+        </a>
 
-    <ul class="secondary">
-      <li><a href="tel:+14158275549">(415) 827-5549</a></li>
-      <li>
-        <a
-          href="https://www.linkedin.com/in/morgan-trotter-15704216a/"
-          target="_blank"
-          rel="noopener"
-        >LinkedIn</a>
-      </li>
-      <li>
-        <a
-          href="https://github.com/Morganhtrotter"
-          target="_blank"
-          rel="noopener"
-        >GitHub</a>
-      </li>
-    </ul>
+        <ul class="secondary">
+            <li><a href="tel:+14158275549">(415) 827-5549</a></li>
+            <li>
+                <a
+                    href="https://www.linkedin.com/in/morgan-trotter-15704216a/"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                >
+            </li>
+            <li>
+                <a href="https://github.com/Morganhtrotter" target="_blank" rel="noopener"
+                    >GitHub</a
+                >
+            </li>
+        </ul>
 
-    <div class="footer-row">
-      <span>Morgan Trotter — San Francisco, CA</span>
-      <span>Vue 3 + Vite</span>
-    </div>
-  </section>
+        <div class="footer-row">
+            <span>Morgan Trotter — San Francisco, CA</span>
+            <span>Vue 3 + Vite</span>
+        </div>
+    </section>
 </template>
 
 <script setup></script>

@@ -1,64 +1,49 @@
 <template>
-  <section
-    id="about"
-    class="section about"
-  >
-    <div class="about-head">
-      <h2>About</h2>
-    </div>
+    <section id="about" class="section about">
+        <div class="about-head">
+            <h2>About</h2>
+        </div>
 
-    <div class="about-body">
-      <div class="copy">
-        <p>
-          I'm a front-end developer based in San Francisco, working at the intersection of
-          production UI and data visualization — I like the problems that only show up
-          once real data hits a real interface.
-        </p>
-        <p>
-          Outside of work I'm usually playing baseball, cooking, or out with my dog,
-          Moose.
-        </p>
-      </div>
+        <div class="about-body">
+            <div class="copy">
+                <p>
+                    I'm a front-end developer based in San Francisco, working at the intersection of
+                    production UI and data visualization — I like the problems that only show up
+                    once real data hits a real interface.
+                </p>
+                <p>
+                    Outside of work I'm usually playing baseball, cooking, or out with my dog,
+                    Moose.
+                </p>
+            </div>
 
-      <ul class="experience">
-        <li
-          v-for="job in experience"
-          :key="job.company"
-        >
-          <div class="dates">
-            {{ job.dates }}
-          </div>
-          <div class="role-line">
-            <span class="company">{{ job.company }}</span>
-            <span class="title">{{ job.title }}</span>
-          </div>
-          <p
-            v-if="job.summary"
-            class="summary"
-          >
-            {{ job.summary }}
-          </p>
-          <ul
-            v-if="job.roles"
-            class="sub-roles"
-          >
-            <li
-              v-for="role in job.roles"
-              :key="role.title"
-            >
-              <div class="sub-role-line">
-                <span class="sub-title">{{ role.title }}</span>
-                <span class="sub-dates">{{ role.dates }}</span>
-              </div>
-              <p class="summary">
-                {{ role.summary }}
-              </p>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-  </section>
+            <ul class="experience">
+                <li v-for="job in experience" :key="job.company">
+                    <div class="dates">
+                        {{ job.dates }}
+                    </div>
+                    <div class="role-line">
+                        <span class="company">{{ job.company }}</span>
+                        <span class="title">{{ job.title }}</span>
+                    </div>
+                    <p v-if="job.summary" class="summary">
+                        {{ job.summary }}
+                    </p>
+                    <ul v-if="job.roles" class="sub-roles">
+                        <li v-for="role in job.roles" :key="role.title">
+                            <div class="sub-role-line">
+                                <span class="sub-title">{{ role.title }}</span>
+                                <span class="sub-dates">{{ role.dates }}</span>
+                            </div>
+                            <p class="summary">
+                                {{ role.summary }}
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </section>
 </template>
 
 <script setup>

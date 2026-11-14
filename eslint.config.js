@@ -2,6 +2,7 @@
 import globals from 'globals'
 import js from '@eslint/js'
 import vue from 'eslint-plugin-vue'
+import prettier from 'eslint-config-prettier'
 
 export default [
     // Ignore first (flat config style)
@@ -23,4 +24,7 @@ export default [
             'vue/multi-word-component-names': 'off',
         },
     },
+
+    // Last, so it wins: turn off every formatting rule Prettier already owns
+    prettier,
 ]

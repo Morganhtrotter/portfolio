@@ -9,13 +9,13 @@ import Contact from './components/Contact.vue'
 </script>
 
 <template>
-  <NavBar />
-  <main>
-    <Hero />
-    <WorkGrid />
-    <Capabilities />
-    <About />
-    <ArchiveGrid />
-    <Contact />
-  </main>
+    <NavBar />
+    <main>
+        <Hero />
+        <WorkGrid />
+        <Capabilities />
+        <About />
+        <ArchiveGrid />
+        <Contact />
+    </main>
 </template>

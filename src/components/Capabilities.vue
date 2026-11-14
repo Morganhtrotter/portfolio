@@ -1,32 +1,23 @@
 <template>
-  <section class="section capabilities">
-    <div class="cap-head">
-      <h2>Capabilities</h2>
-      <p class="intro">
-        Grouped by what it's for, not how it sounds on a resume.
-      </p>
-    </div>
+    <section class="section capabilities">
+        <div class="cap-head">
+            <h2>Capabilities</h2>
+            <p class="intro">Grouped by what it's for, not how it sounds on a resume.</p>
+        </div>
 
-    <div class="cap-grid">
-      <div
-        v-for="group in groups"
-        :key="group.label"
-        class="cap-group"
-      >
-        <p class="label">
-          {{ group.label }}
-        </p>
-        <ul class="tags">
-          <li
-            v-for="skill in group.skills"
-            :key="skill"
-          >
-            {{ skill }}
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
+        <div class="cap-grid">
+            <div v-for="group in groups" :key="group.label" class="cap-group">
+                <p class="label">
+                    {{ group.label }}
+                </p>
+                <ul class="tags">
+                    <li v-for="skill in group.skills" :key="skill">
+                        {{ skill }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
 </template>
 
 <script setup>

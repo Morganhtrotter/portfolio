@@ -1,68 +1,45 @@
 <template>
-  <header class="nav-outer">
-    <nav class="nav section">
-      <a
-        href="#hero"
-        class="name"
-      >Morgan Trotter</a>
+    <header class="nav-outer">
+        <nav class="nav section">
+            <a href="#hero" class="name">Morgan Trotter</a>
 
-      <ul class="links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener"
-            class="resume"
-          >Résumé ↓</a>
-        </li>
-      </ul>
+            <ul class="links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a href="/resume.pdf" target="_blank" rel="noopener" class="resume">Résumé ↓</a>
+                </li>
+            </ul>
 
-      <button
-        class="toggle"
-        type="button"
-        :aria-expanded="isOpen"
-        aria-label="Toggle navigation menu"
-        @click="isOpen = !isOpen"
-      >
-        <span :class="{ open: isOpen }" />
-      </button>
-    </nav>
+            <button
+                class="toggle"
+                type="button"
+                :aria-expanded="isOpen"
+                aria-label="Toggle navigation menu"
+                @click="isOpen = !isOpen"
+            >
+                <span :class="{ open: isOpen }" />
+            </button>
+        </nav>
 
-    <ul
-      v-if="isOpen"
-      class="flyout"
-    >
-      <li>
-        <a
-          href="#work"
-          @click="isOpen = false"
-        >Work</a>
-      </li>
-      <li>
-        <a
-          href="#about"
-          @click="isOpen = false"
-        >About</a>
-      </li>
-      <li>
-        <a
-          href="#contact"
-          @click="isOpen = false"
-        >Contact</a>
-      </li>
-      <li>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener"
-          @click="isOpen = false"
-        >Résumé ↓</a>
-      </li>
-    </ul>
-  </header>
+        <ul v-if="isOpen" class="flyout">
+            <li>
+                <a href="#work" @click="isOpen = false">Work</a>
+            </li>
+            <li>
+                <a href="#about" @click="isOpen = false">About</a>
+            </li>
+            <li>
+                <a href="#contact" @click="isOpen = false">Contact</a>
+            </li>
+            <li>
+                <a href="/resume.pdf" target="_blank" rel="noopener" @click="isOpen = false"
+                    >Résumé ↓</a
+                >
+            </li>
+        </ul>
+    </header>
 </template>
 
 <script setup>

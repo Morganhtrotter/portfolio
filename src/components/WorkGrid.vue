@@ -1,57 +1,38 @@
 <template>
-  <section
-    id="work"
-    class="section work"
-  >
-    <div class="work-head">
-      <h2>Featured work</h2>
-      <span class="count">{{ projects.length.toString().padStart(2, '0') }} case studies</span>
-    </div>
-
-    <div class="work-grid">
-      <article
-        v-for="project in projects"
-        :key="project.title"
-        class="work-card"
-      >
-        <div
-          class="thumb"
-          :style="{ backgroundImage: `url(${project.image})` }"
-        >
-          <span class="mark">{{ project.mark }}</span>
-        </div>
-        <div class="card-body">
-          <p class="kicker">
-            {{ project.kicker }}
-          </p>
-          <h3>{{ project.headline }}</h3>
-          <p class="outcome">
-            {{ project.outcome }}
-          </p>
-          <ul class="tags">
-            <li
-              v-for="tag in project.tags"
-              :key="tag"
+    <section id="work" class="section work">
+        <div class="work-head">
+            <h2>Featured work</h2>
+            <span class="count"
+                >{{ projects.length.toString().padStart(2, '0') }} case studies</span
             >
-              {{ tag }}
-            </li>
-          </ul>
-          <div class="links">
-            <a
-              :href="project.demoUrl"
-              target="_blank"
-              rel="noopener"
-            >View project</a>
-            <a
-              :href="project.repoUrl"
-              target="_blank"
-              rel="noopener"
-            >GitHub</a>
-          </div>
         </div>
-      </article>
-    </div>
-  </section>
+
+        <div class="work-grid">
+            <article v-for="project in projects" :key="project.title" class="work-card">
+                <div class="thumb" :style="{ backgroundImage: `url(${project.image})` }">
+                    <span class="mark">{{ project.mark }}</span>
+                </div>
+                <div class="card-body">
+                    <p class="kicker">
+                        {{ project.kicker }}
+                    </p>
+                    <h3>{{ project.headline }}</h3>
+                    <p class="outcome">
+                        {{ project.outcome }}
+                    </p>
+                    <ul class="tags">
+                        <li v-for="tag in project.tags" :key="tag">
+                            {{ tag }}
+                        </li>
+                    </ul>
+                    <div class="links">
+                        <a :href="project.demoUrl" target="_blank" rel="noopener">View project</a>
+                        <a :href="project.repoUrl" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
 </template>
 
 <script setup>
