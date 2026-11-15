@@ -1,0 +1,88 @@
+/* Shared type and blocks for what opens in the modal (the *Detail.vue components).
+   Sizes in cqi/cqb follow the modal's body, not the window, so content fits the card it's in. */
+
+.label {
+    font: 700 0.75rem/1.4 var(--font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.big {
+    margin-left: -0.03em;
+    font: 900 clamp(2rem, min(5.5cqi, 9cqb), 7rem) / 0.88 var(--font-display);
+    text-transform: uppercase;
+}
+
+.big.mid {
+    font-size: clamp(1.6rem, min(3.6cqi, 6.5cqb), 4.4rem);
+}
+
+/* A column of blocks. Pinned to the bottom of the modal, like the title on the first screen. */
+.stack {
+    display: grid;
+    gap: 1rem;
+    align-content: end;
+    min-height: 100%;
+}
+
+.measure {
+    max-width: 60ch;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.tags li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid currentColor;
+    font: 700 0.72rem var(--font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-weight: 700;
+}
+
+.links a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: 2px solid currentColor;
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Two columns, bottom-aligned; one column on phones */
+.two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem var(--gutter);
+    align-items: end;
+    height: 100%;
+}
+
+@media (max-width: 47.99rem) {
+    .two {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .stack {
+        min-height: 0;
+    }
+}

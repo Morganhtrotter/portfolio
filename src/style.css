@@ -1,23 +1,21 @@
 @import './styles/tokens.css';
+@import './styles/detail.css';
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+/* The site is one screen that never scrolls; each item opens in a modal instead. */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    overflow: clip; /* unlike hidden, can't be scrolled by script or by focusing something */
 }
 
 body {
     margin: 0;
     min-width: 320px;
-    min-height: 100vh;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
@@ -62,8 +60,17 @@ h4 {
     text-wrap: balance;
 }
 
-p {
+p,
+dl,
+dd,
+figure {
     margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 button {
@@ -73,9 +80,4 @@ button {
 
 #app {
     width: 100%;
-}
-
-.section {
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
 }

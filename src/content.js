@@ -9,13 +9,17 @@ import epsteinEdImage from './assets/epstein-ed-screenshot.jpg'
 
 const resume = '/resume.pdf'
 
-export const nav = {
-    links: [
-        { label: 'Work', href: '#work' },
-        { label: 'About', href: '#about' },
-        { label: 'Contact', href: '#contact' },
-        { label: 'Résumé', href: resume, external: true },
-    ],
+// The menu on the first screen: short section headers, plus labels for the items that aren't a
+// project, a skill group or a job. Every other item is labelled from its own content below.
+export const menu = {
+    work: 'Work',
+    archive: 'Archive',
+    about: 'About',
+    contact: 'Contact',
+    intro: 'Intro',
+    aboutMe: 'About me',
+    getInTouch: 'Get in touch',
+    resume: { label: 'Résumé ↓', href: resume },
 }
 
 // The first screen. The title is three parts, each a list of lines; it is set in capitals by CSS.
@@ -24,7 +28,8 @@ export const home = {
     side: 'Morgan Trotter — San Francisco, CA',
 }
 
-// What used to be the hero, now directly below the first screen.
+// What used to be the hero, now the first item under About.
+// The '#work' and '#contact' buttons open the first project and Get in touch.
 export const intro = {
     eyebrow: 'Available for select freelance & full-time roles',
     role: 'Front-End Engineer & Rapid Experimentation Programmer',
@@ -74,18 +79,6 @@ export const work = {
             tags: ['D3.js', 'GeoJSON', 'SVG'],
             demoUrl: 'https://morganhtrotter.github.io/climate-change/',
             repoUrl: 'https://github.com/Morganhtrotter/climate-change',
-        },
-        {
-            title: 'co2',
-            mark: 'CO2 · UCSC',
-            image: co2Image,
-            kicker: 'UCSC Capstone',
-            headline: 'Made 50 years of global CO2 data explorable in one view',
-            outcome:
-                'Built as I was learning D3.js for this capstone course. This bubble-chart dashboard over Global Carbon Atlas data supports year-over-year comparison, with color-coded emission deltas by country and continent.',
-            tags: ['D3.js', 'Express', 'SVG'],
-            demoUrl: 'https://morganhtrotter.github.io/co2page/',
-            repoUrl: 'https://github.com/Morganhtrotter/co2page',
         },
     ],
 }
@@ -142,6 +135,7 @@ export const about = {
     experience: [
         {
             company: 'Williams Sonoma',
+            inWork: true, // listed under Work in the menu, ahead of the projects
             title: 'Front-End Developer',
             dates: 'Apr 2021 — Present',
             roles: [
@@ -173,6 +167,18 @@ export const archive = {
     id: 'archive',
     heading: 'Archive',
     projects: [
+        {
+            title: 'co2',
+            mark: 'CO2 · UCSC',
+            image: co2Image,
+            kicker: 'UCSC Capstone',
+            headline: 'Made 50 years of global CO2 data explorable in one view',
+            outcome:
+                'Built as I was learning D3.js for this capstone course. This bubble-chart dashboard over Global Carbon Atlas data supports year-over-year comparison, with color-coded emission deltas by country and continent.',
+            tags: ['D3.js', 'Express', 'SVG'],
+            demoUrl: 'https://morganhtrotter.github.io/co2page/',
+            repoUrl: 'https://github.com/Morganhtrotter/co2page',
+        },
         {
             title: 'peter-paige',
             mark: 'TV · PORTFOLIO',

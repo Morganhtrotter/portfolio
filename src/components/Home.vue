@@ -1,5 +1,6 @@
 <template>
-    <section id="hero" class="home">
+    <main class="home">
+        <SiteMenu @open="(...args) => emit('open', ...args)" />
         <h1>
             <span v-for="(part, p) in home.title" :key="p" class="part">
                 <template v-for="line in part" :key="line">
@@ -10,11 +11,14 @@
             </span>
         </h1>
         <p class="side">{{ home.side }}</p>
-    </section>
+    </main>
 </template>
 
 <script setup>
+import SiteMenu from './SiteMenu.vue'
 import { home } from '../content'
+
+const emit = defineEmits(['open'])
 
 // Lines are numbered across all three parts so the entrance runs top to bottom.
 const lines = home.title.flatMap((part, p) => part.map((line) => `${p}:${line}`))
@@ -22,19 +26,26 @@ const lineIndex = (p, line) => lines.indexOf(`${p}:${line}`)
 </script>
 
 <style scoped>
+/* The whole site. The menu fills the screen, so its last column and rule run top to bottom;
+   the title shares the same space, at the bottom left. */
 .home {
     position: relative;
     height: 100svh;
-    min-height: 20rem;
     display: grid;
-    align-content: end;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     padding: var(--gutter);
 }
 
-/* Sized by width, but capped by height so all five lines always fit on a short, wide screen. */
+.home > * {
+    grid-area: 1 / 1;
+}
+
+/* Sized by width, but capped by height so the menu and all five lines fit on a short, wide screen. */
 h1 {
+    align-self: end;
+    justify-self: start;
     margin-left: -0.04em;
-    font: 900 min(var(--text-title), 15svh) / 0.9 var(--font-display);
+    font: 900 min(var(--text-title), 12.5svh) / 0.9 var(--font-display);
     text-transform: uppercase;
     text-wrap: nowrap;
 }
@@ -59,9 +70,22 @@ h1 {
 }
 
 /* Phones: the title grows until its longest line nearly fills the width, leaving room for the side line. */
+/* Below the menu instead of beside the last column, which is too wide a share of a phone. */
 @media (max-width: 47.99rem) {
+    .home {
+        grid-template-rows: minmax(0, 1fr) auto;
+        row-gap: 1.5rem;
+    }
+
+    .home > h1 {
+        grid-row: 2;
+        font-size: min(12vw, 9svh);
+    }
+}
+
+@media (max-height: 30rem) {
     h1 {
-        font-size: min(12vw, 15svh);
+        font-size: min(var(--text-title), 8.5svh);
     }
 }
 
