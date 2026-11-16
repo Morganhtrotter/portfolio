@@ -62,9 +62,10 @@
     font-weight: 700;
 }
 
+/* --m-bg / --m-fg are the open item's colours, set on the modal */
 .btn:hover {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--m-fg);
+    color: var(--m-bg);
 }
 
 /* Two columns, bottom-aligned; one column on phones */

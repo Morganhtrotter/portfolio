@@ -1,0 +1,39 @@
+/* The cube transition's layer (built in cubes.js). Gaps between turning cubes show ink. */
+.cubes {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.cube-tile {
+    position: absolute;
+    perspective: 900px;
+}
+
+.cube {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+/* Each face is a window onto a full-screen copy of one screen */
+.cube-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+}
+
+.cube-face.front {
+    transform: translateZ(var(--half));
+}
+
+.cube-face.right {
+    transform: rotateY(90deg) translateZ(var(--half));
+}
+
+.cube-face.left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+}

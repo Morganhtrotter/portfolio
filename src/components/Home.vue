@@ -30,6 +30,9 @@ const emit = defineEmits(['open'])
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     padding: var(--gutter);
+    /* Its own colours, so a copy of it (the cube transition makes many) looks the same anywhere */
+    background: var(--paper);
+    color: var(--ink);
     /* All text here is bold; without this, whitespace alone makes the browser fetch the 400 face */
     font-weight: 700;
 }
