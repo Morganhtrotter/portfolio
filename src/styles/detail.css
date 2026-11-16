@@ -1,5 +1,5 @@
 /* Shared type and blocks for what opens in the modal (the *Detail.vue components).
-   Sizes in cqi/cqb follow the modal's body, not the window, so content fits the card it's in. */
+   Sizes in cqi/cqb follow the item screen's body, not the window. */
 
 .label {
     font: 700 0.75rem/1.4 var(--font-body);

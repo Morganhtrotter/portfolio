@@ -2,7 +2,7 @@
 // right at a random moment, and the face that comes round carries the next screen.
 // `from` and `to` are full-screen elements; every cube gets its own slice of a copy of each.
 // The layer is added to `host` (the open dialog, so it sits above everything) and removed at the end.
-export function cubeFlip(host, from, to, { cols = 8, duration = 700, spread = 500 } = {}) {
+export function cubeFlip(host, from, to, { cols = 5, duration = 700, spread = 500 } = {}) {
     const width = window.innerWidth
     const height = window.innerHeight
     const size = Math.ceil(width / cols)
@@ -18,7 +18,6 @@ export function cubeFlip(host, from, to, { cols = 8, duration = 700, spread = 50
         el.className = `cube-face ${side}`
         const copy = node.cloneNode(true)
         copy.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'))
-        copy.querySelector('.options')?.remove() // the dev playground bar
         Object.assign(copy.style, {
             position: 'absolute',
             left: `${-x}px`,

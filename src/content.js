@@ -23,9 +23,12 @@ export const menu = {
     resume: { label: 'Résumé ↓', href: resume },
 }
 
-// The first screen. The title is three parts, each a list of lines; it is set in capitals by CSS.
+// The first screen. The title is in parts, each a list of lines; it is set in capitals by CSS.
 export const home = {
-    title: [['Front-End', 'Web Developer &'], ['Design Engineer'], ['With a passion', 'for data']],
+    title: [
+        ['Front-End', 'Web Developer &'],
+        ['Rapid', 'Experimentation', 'Programmer'],
+    ],
     side: 'Morgan Trotter — San Francisco, CA',
 }
 
