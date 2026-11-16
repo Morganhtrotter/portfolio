@@ -64,7 +64,7 @@ const emit = defineEmits(['open'])
     grid-row: 1 / -1;
     justify-self: start;
     margin: calc(-1 * var(--gutter)) 0 calc(-1 * var(--gutter)) -12px;
-    border-left: 1.5px solid var(--ink);
+    border-left: 0.5px solid var(--ink);
 }
 
 .v-work {
@@ -78,7 +78,7 @@ const emit = defineEmits(['open'])
 .hline {
     grid-column: 1 / -1;
     margin: 0 calc(-1 * var(--gutter));
-    border-top: 1.5px solid var(--ink);
+    border-top: 0.5px solid var(--ink);
 }
 
 /* 12px above the headers */
@@ -132,18 +132,6 @@ const emit = defineEmits(['open'])
 
     .v-aside {
         grid-column: 2;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .menu {
-        animation: fade 0.6s 0.7s both;
-    }
-}
-
-@keyframes fade {
-    from {
-        opacity: 0;
     }
 }
 </style>

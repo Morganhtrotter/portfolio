@@ -1,11 +1,12 @@
 // Every piece of copy, every link and every project on the site lives here.
 // Components only lay it out, so a content change is a one-file change.
-import kLineImage from './assets/K_Line_Inbound.png'
-import climateImage from './assets/climate-change-world-map.png'
-import co2Image from './assets/CO2_visual.png'
-import peterPaigeImage from './assets/peter-paige-screenshot.jpg'
-import bakesImage from './assets/438-bakes-screenshot.jpg'
-import epsteinEdImage from './assets/epstein-ed-screenshot.jpg'
+// Screenshots are WebP, at most 2400px wide: enough to fill the modal at 2x.
+import kLineImage from './assets/K_Line_Inbound.webp'
+import climateImage from './assets/climate-change-world-map.webp'
+import co2Image from './assets/CO2_visual.webp'
+import peterPaigeImage from './assets/peter-paige-screenshot.webp'
+import bakesImage from './assets/438-bakes-screenshot.webp'
+import epsteinEdImage from './assets/epstein-ed-screenshot.webp'
 
 const resume = '/resume.pdf'
 

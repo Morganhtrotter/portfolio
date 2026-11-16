@@ -1,7 +1,7 @@
 <template>
     <article class="project">
         <figure class="shot">
-            <img :src="project.image" :alt="`Screenshot: ${project.headline}`" />
+            <img :src="project.image" :alt="`Screenshot: ${project.headline}`" decoding="async" />
         </figure>
         <div class="stack">
             <p class="label">{{ project.kicker }}</p>

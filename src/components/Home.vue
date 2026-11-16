@@ -1,15 +1,15 @@
 <template>
     <main class="home">
-        <SiteMenu @open="(...args) => emit('open', ...args)" />
+        <!-- The title comes first for screen readers; on screen it sits under the menu -->
         <h1>
             <span v-for="(part, p) in home.title" :key="p" class="part">
                 <template v-for="line in part" :key="line">
-                    <span class="line" :style="{ '--i': lineIndex(p, line) }"
-                        ><span class="in">{{ line }}</span></span
+                    <span class="line">{{ line }}</span
                     >{{ ' ' }}
                 </template>
             </span>
         </h1>
+        <SiteMenu @open="(...args) => emit('open', ...args)" />
         <p class="side">{{ home.side }}</p>
     </main>
 </template>
@@ -19,10 +19,6 @@ import SiteMenu from './SiteMenu.vue'
 import { home } from '../content'
 
 const emit = defineEmits(['open'])
-
-// Lines are numbered across all three parts so the entrance runs top to bottom.
-const lines = home.title.flatMap((part, p) => part.map((line) => `${p}:${line}`))
-const lineIndex = (p, line) => lines.indexOf(`${p}:${line}`)
 </script>
 
 <style scoped>
@@ -55,16 +51,13 @@ h1 {
     display: block;
 }
 
-.in {
-    display: inline-block;
-}
-
 .side {
     position: absolute;
     right: var(--gutter);
     bottom: var(--gutter);
     writing-mode: vertical-rl;
     font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
@@ -86,30 +79,6 @@ h1 {
 @media (max-height: 30rem) {
     h1 {
         font-size: min(var(--text-title), 8.5svh);
-    }
-}
-
-/* Stretch entrance: each line grows upward from flat, top line first; the side line follows. */
-@media (prefers-reduced-motion: no-preference) {
-    .in {
-        transform-origin: 0 100%;
-        animation: stretch 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--i) * 80ms) both;
-    }
-
-    .side {
-        animation: fade 0.6s 0.7s both;
-    }
-}
-
-@keyframes stretch {
-    from {
-        transform: scaleY(0);
-    }
-}
-
-@keyframes fade {
-    from {
-        opacity: 0;
     }
 }
 </style>
