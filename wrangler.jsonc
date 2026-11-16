@@ -1,0 +1,9 @@
+// Cloudflare Workers Builds: serves the built site from dist/ as static files. Used only for
+// branch previews; the live site is deployed to GitHub Pages by .github/workflows/deploy.yml.
+{
+    "name": "portfolio",
+    "compatibility_date": "2026-11-13",
+    "assets": {
+        "directory": "./dist",
+    },
+}
