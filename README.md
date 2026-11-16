@@ -27,4 +27,4 @@ npm run format
 
 ## Previews
 
-Cloudflare Pages is connected to this repo. Every push to a branch other than `main` gets a preview build at `<branch>.<project>.pages.dev` (the URL is on the commit's status in GitHub, and in the Cloudflare dashboard). `main` still deploys the live site through GitHub Pages; Cloudflare reads the Node version from `.node-version`.
+A Cloudflare Worker (Workers Builds, project `portfolio`) is connected to this repo. Every push to a branch other than `main` gets a preview at `https://<branch>-portfolio.morganhtrotter.workers.dev`, for example https://redesigntwo-portfolio.morganhtrotter.workers.dev. Previews are marked `noindex`. The build's status and log are on the commit in GitHub. `main` still deploys the live site through GitHub Pages. Cloudflare reads the Node version from `.node-version` and the Worker settings from `wrangler.jsonc`.

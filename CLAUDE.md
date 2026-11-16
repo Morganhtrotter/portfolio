@@ -43,6 +43,6 @@ First load (before the screenshots, which are fetched once the page is idle): JS
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`: `npm ci`, lint, build with Node 20.19.0, then publish `dist/` to the `gh-pages` branch via `peaceiris/actions-gh-pages`, keeping the custom domain (`public/CNAME`).
 
-Cloudflare Pages is connected to the repo for previews only: pushes to other branches build a preview at a `*.pages.dev` URL (Node version from `.node-version`, keep it in step with the workflow). It has no custom domain.
+A Cloudflare Worker (Workers Builds, project `portfolio`) is connected to the repo for previews only: pushes to other branches build and run `npx wrangler preview`, giving `https://<branch>-portfolio.morganhtrotter.workers.dev` (marked `noindex`). `wrangler.jsonc` names the Worker and serves `dist/` as static assets; `.node-version` sets its Node version (keep it in step with the workflow). It has no custom domain, and the production workers.dev URL is disabled.
 
 Cloudflare Web Analytics is an inline script in `index.html` that loads the beacon only when the hostname is morgantrotter.com, so local runs and previews aren't counted. The token in it is public by design.
