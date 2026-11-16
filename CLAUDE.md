@@ -42,3 +42,7 @@ First load (before the screenshots, which are fetched once the page is idle): JS
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`: `npm ci`, lint, build with Node 20.19.0, then publish `dist/` to the `gh-pages` branch via `peaceiris/actions-gh-pages`, keeping the custom domain (`public/CNAME`).
+
+Cloudflare Pages is connected to the repo for previews only: pushes to other branches build a preview at a `*.pages.dev` URL (Node version from `.node-version`, keep it in step with the workflow). It has no custom domain.
+
+Cloudflare Web Analytics is an inline script in `index.html` that loads the beacon only when the hostname is morgantrotter.com, so local runs and previews aren't counted. The token in it is public by design.

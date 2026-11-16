@@ -12,6 +12,18 @@
             content="Morgan Trotter — Front-End Developer & Data Visualization Specialist based in San Francisco."
         />
         <title>Morgan Trotter — Front-End Developer</title>
+        <!-- Cloudflare Web Analytics, on the live site only: local runs and previews aren't counted -->
+        <script>
+            if (['morgantrotter.com', 'www.morgantrotter.com'].includes(location.hostname)) {
+                const beacon = document.createElement('script')
+                beacon.defer = true
+                beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+                beacon.dataset.cfBeacon = JSON.stringify({
+                    token: '29f0665b2fd245c1afb6205275febe4e',
+                })
+                document.head.append(beacon)
+            }
+        </script>
     </head>
     <body>
         <div id="app"></div>
