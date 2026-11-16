@@ -20,13 +20,25 @@ npm run check-format    # prettier --check .
 
 There is no test suite/framework configured in this repo.
 
-A Husky pre-commit hook runs `npx lint-staged`, which runs Prettier on staged `*.{js,ts,vue,css,scss,json,md}` and ESLint `--fix` on staged `*.{js,ts,vue}`.
+A Husky pre-commit hook runs `npx lint-staged`, which runs Prettier on staged `*.{js,ts,vue,css,scss,json,md}` and ESLint `--fix` on staged `*.{js,ts,vue}`. `eslint-config-prettier` turns off ESLint's formatting rules so the two don't fight.
 
 ## Architecture
 
-- Single-page app: `src/main.js` mounts `src/App.vue`, which renders one page as a stack of section components in order: `NavBar`, `Hero`, `WorkGrid`, `Capabilities`, `About`, `Contact` (`src/App.vue`). There is no router — navigation is same-page anchor links (`#hero`, `#work`, `#about`, `#contact`) matched by `scroll-margin-top` rules in `src/style.css`.
-- Each section lives in one self-contained `src/components/*.vue` file using `<script setup>` with `<style scoped>` — no shared component library or composables layer.
-- Styling is plain CSS (no Tailwind at runtime, despite `prettier-plugin-tailwindcss` being installed — that plugin only auto-sorts class-name strings and has no config file). All visual design flows from CSS custom properties defined once in `src/styles/tokens.css` (colors, fonts, radius, layout width, gutter) and imported globally via `src/style.css`. Tokens auto-switch for dark mode via `@media (prefers-color-scheme: dark)` — there is no manual theme toggle. When adding UI, reuse existing tokens (`--ink`, `--paper`, `--surface`, `--line`, `--accent`, `--accent-ink`, `--font-display`, `--font-body`, `--font-mono`, `--radius`, `--col-max`, `--gutter`) rather than hardcoding colors/fonts.
-- The `.section` class (`src/style.css`) is the shared content-width/gutter wrapper each section's outer element uses to align to the page's max column width.
-- Static assets referenced by content (project images, résumé PDF) live in `src/assets/` (imported/bundled) and `public/` (served as-is, e.g. `resume.pdf`, `favicon.png`, `CNAME`).
-- Deployment: pushing to `main` triggers `.github/workflows/deploy.yml`, which builds with Node 20.19.0 and publishes `dist/` to GitHub Pages via `peaceiris/actions-gh-pages`, preserving the custom domain via `public/CNAME`.
+- **One screen, no scrolling.** `html` and `body` are `overflow: clip`. `src/App.vue` renders `Home` (the whole visible site) and `ItemModal`. There is no router and there are no page anchors.
+- **Content:** every piece of copy, link and project lives in `src/content.js`. Components only lay it out, so a content change is a one-file change. Project screenshots are imported there from `src/assets/` (WebP, at most 2400px wide).
+- **Structure:** `src/sections.js` turns the content into the menu: each section (`work`, `archive`, `about`, `contact`) and its items. An item either opens a detail component in the modal (`component` + `props`) or is a plain link (`href`, the résumé). Williams Sonoma is listed under Work via `inWork: true` on its `about.experience` entry.
+- **Home screen** (`Home.vue`): the title (`h1`, first in the DOM for screen readers) and `SiteMenu` share one grid cell. `SiteMenu.vue` is a five-column grid — Work and Archive on the left, About (top) and Contact (bottom) in the last column — with 0.5px rules: vertical ones 12px left of Work and of the last column, horizontal ones 12px above the headers and 12px below Contact. `MenuSection.vue` renders one section as numbered items. On phones the menu is two columns and the title sits below it.
+- **Modal** (`ItemModal.vue`): a `<dialog>` opened with `showModal()`, a centred card with a fade. Esc, Close or a click outside closes it (after the closing fade) and returns focus to the item clicked; ← → step through the section. Detail components are `*Detail.vue`; `IntroDetail` emits `go` to open another section's first item. Type inside the modal is sized in container units (`cqi`/`cqb`) on `.body`, so it scales with the card.
+- **Styling:** plain CSS. Tokens are in `src/styles/tokens.css` (`--paper`, `--ink`, `--accent`, `--accent-ink`, `--font-display`, `--font-body`, `--text-title`, `--gutter`); reuse them rather than hardcoding colours or fonts. There is one theme (near-black on orange-red, 4.82:1) and no dark mode. Shared modal-content classes (`.label`, `.big`, `.stack`, `.two`, `.tags`, `.links`, `.btn`) are global, in `src/styles/detail.css`; everything else is `<style scoped>` per component. The phone breakpoint is `max-width: 47.99rem`; short screens (a phone on its side) use `max-height: 30rem`.
+- **Fonts:** self-hosted via `@fontsource` (Latin subset): Big Shoulders Display 900 for the title and headings, Nanum Gothic 400/700/800 for text. They're imported in `src/main.js`; a small plugin in `vite.config.js` preloads the first screen's three faces.
+- **Hidden for now:** Capabilities (`capabilities` in `content.js`, last design in `SkillsList.vue`) is not shown; see the README TODO.
+- **Static files** in `public/` are served as-is: `resume.pdf`, `favicon.svg` (with a `favicon.png` fallback), `apple-touch-icon.png`, `CNAME`.
+- **Mockups:** `redesign-mockups/` holds local design playgrounds. It's git-ignored and ESLint-ignored, and not part of the site.
+
+## Performance budget
+
+First load (before the screenshots, which are fetched once the page is idle): JS ≤ 35KB gzipped, CSS ≤ 5KB gzipped, everything ≤ 100KB. Currently about 84KB: 30KB JS, 3KB CSS, 50KB of fonts (the three preloaded faces) and 1KB of HTML. The 400 face only loads with the first modal, because `.home` sets weight 700 as its base. Nothing on the first screen animates in, so it has a measurable LCP.
+
+## Deployment
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`: `npm ci`, lint, build with Node 20.19.0, then publish `dist/` to the `gh-pages` branch via `peaceiris/actions-gh-pages`, keeping the custom domain (`public/CNAME`).

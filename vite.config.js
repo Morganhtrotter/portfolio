@@ -15,8 +15,10 @@ const preloadFonts = {
         order: 'post',
         handler(html, { bundle }) {
             if (!bundle) return html // dev server: nothing is bundled
-            return Object.keys(bundle)
-                .filter((file) => PRELOAD_FONTS.some((pattern) => pattern.test(file)))
+            // In the order listed, so the title face is always requested first
+            const files = Object.keys(bundle)
+            return PRELOAD_FONTS.map((pattern) => files.find((file) => pattern.test(file)))
+                .filter(Boolean)
                 .map((file) => ({
                     tag: 'link',
                     attrs: {

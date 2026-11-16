@@ -30,6 +30,8 @@ const emit = defineEmits(['open'])
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     padding: var(--gutter);
+    /* All text here is bold; without this, whitespace alone makes the browser fetch the 400 face */
+    font-weight: 700;
 }
 
 .home > * {
