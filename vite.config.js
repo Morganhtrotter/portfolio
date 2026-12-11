@@ -1,23 +1,24 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-// Preload the faces on the first screen (the title, and the menu's two weights), so none of it
-// first appears in a fallback font. Their file names are hashed, so they're found in the bundle.
+// Preload what the first screen needs: its two font faces and the resting photo behind the
+// sentence, so neither the type nor the photo waits for the JavaScript. Their file names are
+// hashed, so they're found in the bundle.
 const PRELOAD_FONTS = [
-    /big-shoulders-display-latin-900-normal-.*\.woff2$/,
-    /nanum-gothic-latin-700-normal-.*\.woff2$/,
-    /nanum-gothic-latin-800-normal-.*\.woff2$/,
+    /archivo-latin-wght-normal-.*\.woff2$/,
+    /newsreader-latin-300-normal-.*\.woff2$/,
 ]
+const REST_PHOTO = (w) => new RegExp(`photos/panel-${w}-.*\\.webp$|^assets/panel-${w}-.*\\.webp$`)
 
-const preloadFonts = {
-    name: 'preload-fonts',
+const preload = {
+    name: 'preload-first-screen',
     transformIndexHtml: {
         order: 'post',
         handler(html, { bundle }) {
             if (!bundle) return html // dev server: nothing is bundled
-            // In the order listed, so the title face is always requested first
             const files = Object.keys(bundle)
-            return PRELOAD_FONTS.map((pattern) => files.find((file) => pattern.test(file)))
+            const find = (pattern) => files.find((file) => pattern.test(file))
+            const fonts = PRELOAD_FONTS.map(find)
                 .filter(Boolean)
                 .map((file) => ({
                     tag: 'link',
@@ -30,12 +31,27 @@ const preloadFonts = {
                     },
                     injectTo: 'head',
                 }))
+            const [small, large] = [960, 1800].map((w) => find(REST_PHOTO(w)))
+            const photo = small &&
+                large && {
+                    tag: 'link',
+                    attrs: {
+                        rel: 'preload',
+                        as: 'image',
+                        href: `/${small}`,
+                        imagesrcset: `/${small} 960w, /${large} 1800w`,
+                        imagesizes: '100vw',
+                        fetchpriority: 'high',
+                    },
+                    injectTo: 'head',
+                }
+            return [...fonts, photo].filter(Boolean)
         },
     },
 }
 
 // https://vite.dev/config/
 export default defineConfig({
-    plugins: [vue(), preloadFonts],
+    plugins: [vue(), preload],
     base: '/',
 })

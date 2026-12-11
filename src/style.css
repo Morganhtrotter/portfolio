@@ -1,12 +1,13 @@
 @import './styles/tokens.css';
-@import './styles/detail.css';
-@import './styles/cubes.css';
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+    margin: 0;
 }
 
-/* The site is one screen that never scrolls; each item opens in a modal instead. */
+/* The site is one screen that never scrolls; each section opens as a full-screen dialog. */
 html,
 body {
     height: 100%;
@@ -15,70 +16,53 @@ body {
 }
 
 body {
-    margin: 0;
     min-width: 320px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.55;
-    font-weight: 400;
+    background: var(--ink);
+    color: var(--paper);
+    font: 500 0.875rem/1.4 var(--font-sans);
     font-synthesis: none;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-img,
-svg {
-    max-width: 100%;
+img {
     display: block;
+    max-width: 100%;
 }
 
-a {
+a,
+button {
+    font: inherit;
     color: inherit;
     text-decoration: none;
-}
-
-::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
-}
-
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
 }
 
 h1,
 h2,
-h3,
-h4 {
-    font-family: var(--font-display);
-    margin: 0;
-    color: inherit; /* ink on the home screen; the item's text colour in the modal */
-    text-wrap: balance;
-}
-
-p,
-dl,
-dd,
-figure {
-    margin: 0;
+h3 {
+    font: inherit;
 }
 
 ul {
-    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
-#app {
-    width: 100%;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

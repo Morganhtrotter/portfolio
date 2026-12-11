@@ -1,89 +1,188 @@
 <template>
-    <main class="home">
-        <!-- The title comes first for screen readers; on screen it sits under the menu -->
-        <h1>
-            <span v-for="(part, p) in home.title" :key="p" class="part">
-                <template v-for="line in part" :key="line">
-                    <span class="line">{{ line }}</span
-                    >{{ ' ' }}
+    <div class="home">
+        <header class="top">
+            <a class="who" href="/">{{ site.name }}</a>
+            <span class="role">{{ site.role }}</span>
+            <span class="city">{{ site.city }}</span>
+            <nav aria-label="Contact">
+                <a
+                    v-for="link in site.nav"
+                    :key="link.label"
+                    :href="link.href"
+                    :target="link.href.endsWith('.pdf') ? '_blank' : null"
+                    :rel="link.href.endsWith('.pdf') ? 'noopener' : null"
+                    >{{ link.label }}</a
+                >
+            </nav>
+        </header>
+
+        <main class="stage" :class="{ lit: active }">
+            <img
+                class="ph rest"
+                :src="home.photo.src"
+                :srcset="home.photo.srcset"
+                sizes="100vw"
+                alt=""
+                fetchpriority="high"
+            />
+            <!-- Each section's photo, in colour. Added once the page is idle so they don't
+                 compete with the resting photo. -->
+            <template v-if="ready">
+                <img
+                    v-for="section in sections"
+                    :key="section.id"
+                    class="ph pick"
+                    :class="{ on: active === section.id }"
+                    :src="section.photo.src"
+                    :srcset="section.photo.srcset"
+                    sizes="100vw"
+                    alt=""
+                    decoding="async"
+                />
+            </template>
+            <h1>
+                <template v-for="(part, i) in home.sentence" :key="i">
+                    <template v-if="typeof part === 'string'">{{ part }}</template>
+                    <button
+                        v-else
+                        type="button"
+                        @mouseenter="active = part.section"
+                        @mouseleave="active = null"
+                        @focus="active = part.section"
+                        @blur="active = null"
+                        @click="emit('open', part.section, $event.currentTarget)"
+                    >
+                        {{ part.text }}
+                    </button>
                 </template>
-            </span>
-        </h1>
-        <SiteMenu @open="(...args) => emit('open', ...args)" />
-        <p class="side">{{ home.side }}</p>
-    </main>
+            </h1>
+            <p class="cr">{{ credit.subject }}. Photo: {{ credit.by }}</p>
+        </main>
+    </div>
 </template>
 
 <script setup>
-import SiteMenu from './SiteMenu.vue'
-import { home } from '../content'
+import { computed, onMounted, ref } from 'vue'
+import { home, sections, site } from '../content'
 
 const emit = defineEmits(['open'])
+
+const active = ref(null) // the id of the section whose word is hovered or focused
+const ready = ref(false)
+const credit = computed(
+    () => sections.find((section) => section.id === active.value)?.photo ?? home.photo
+)
+
+onMounted(() => {
+    const idle = () =>
+        (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 300)))(() => (ready.value = true))
+    if (document.readyState === 'complete') idle()
+    else addEventListener('load', idle, { once: true })
+})
 </script>
 
 <style scoped>
-/* The whole site. The menu fills the screen, so its last column and rule run top to bottom;
-   the title shares the same space, at the bottom left. */
+/* One screen: a header strip over the stage */
 .home {
-    position: relative;
     height: 100svh;
     display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    padding: var(--gutter);
-    /* Its own colours, so a copy of it (the cube transition makes many) looks the same anywhere */
-    background: var(--paper);
-    color: var(--ink);
-    /* All text here is bold; without this, whitespace alone makes the browser fetch the 400 face */
-    font-weight: 700;
+    grid-template-rows: var(--bar) minmax(0, 1fr);
+    background: var(--ink);
+    color: var(--paper);
 }
 
-.home > * {
-    grid-area: 1 / 1;
+.top {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-inline: var(--pad);
+}
+.who {
+    font-weight: 800;
+}
+.role,
+.city {
+    color: var(--muted-on-ink);
+}
+.top nav {
+    margin-left: auto;
+    display: flex;
+    gap: 1.5rem;
+}
+.top nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
-/* Sized by width, but capped by height so the menu and all five lines fit on a short, wide screen. */
-h1 {
-    align-self: end;
-    justify-self: start;
-    margin-left: -0.04em;
-    font: 900 min(var(--text-title), 12.5svh) / 0.9 var(--font-display);
-    text-transform: uppercase;
-    text-wrap: nowrap;
+.stage {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: #111;
 }
-
-.part,
-.line {
-    display: block;
-}
-
-.side {
+.ph {
     position: absolute;
-    right: var(--gutter);
-    bottom: var(--gutter);
-    writing-mode: vertical-rl;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        opacity 0.7s,
+        filter 0.7s,
+        transform 1.6s var(--ease);
+}
+.rest {
+    filter: brightness(0.56) contrast(1.1);
+}
+.pick {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: brightness(0.55) saturate(1.2);
+}
+.pick.on {
+    opacity: 1;
+    transform: none;
 }
 
-/* Phones: the title grows until its longest line nearly fills the width, leaving room for the side line. */
-/* Below the menu instead of beside the last column, which is too wide a share of a phone. */
+h1 {
+    position: relative;
+    padding-inline: max(16px, 9vw);
+    max-width: 80rem;
+    font: 300 clamp(1.875rem, 4.5vw, 4.75rem) / 1.12 var(--font-serif);
+    letter-spacing: -0.018em;
+    text-wrap: pretty;
+    text-shadow: 0 0 0.6em #0006;
+}
+h1 button {
+    display: inline;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+}
+.lit h1 button:is(:hover, :focus-visible) {
+    text-decoration-thickness: 3px;
+}
+h1 button:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 0.12em;
+}
+
+.cr {
+    position: absolute;
+    left: max(16px, 9vw);
+    bottom: var(--pad);
+    font-size: 0.8125rem;
+    text-shadow: 0 0 6px #000;
+}
+
 @media (max-width: 47.99rem) {
-    .home {
-        grid-template-rows: minmax(0, 1fr) auto;
-        row-gap: 1.5rem;
+    .role,
+    .city {
+        display: none;
     }
-
-    .home > h1 {
-        grid-row: 2;
-        font-size: min(12vw, 9svh);
-    }
-}
-
-@media (max-height: 30rem) {
-    h1 {
-        font-size: min(var(--text-title), 8.5svh);
+    .top nav {
+        gap: 1rem;
     }
 }
 </style>

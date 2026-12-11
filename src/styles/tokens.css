@@ -1,18 +1,18 @@
-/* Design tokens — one theme: near-black on orange-red (contrast 4.82:1, WCAG AA at every size).
-   Imported once, through style.css. The font files themselves are imported in main.js. */
+/* Design tokens. Imported once, through style.css; the font files are imported in main.js.
+   The first screen is white type on a darkened photo; a section screen is ink on white, with the
+   section's own colour pair (--d/--l, set from content.js) on the highlighted item. */
 
 :root {
-    /* Colour. There is no muted grey: anything lighter than --ink fails contrast on this background. */
-    --paper: #ea380b;
-    --ink: #0a0710;
-    --accent: var(--ink);
-    --accent-ink: var(--paper);
+    --ink: #0b0b0c;
+    --paper: #fff;
+    --muted: #5a5a60; /* secondary text on --paper, 6.6:1 */
+    --muted-on-ink: #b4b4b8; /* secondary text on --ink, 9.6:1 */
 
-    /* Type. Two families: a display face for the title and headings, one face for everything else. */
-    --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Arial Black', sans-serif;
-    --font-body: 'Nanum Gothic', -apple-system, 'Segoe UI', sans-serif;
-    --text-title: 9.75vw;
+    /* Archivo for everything but the sentence, which is Newsreader */
+    --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
 
-    /* Inset from the screen edge. There is no max-width container. */
-    --gutter: clamp(1rem, 2.2vw, 2.75rem);
+    --pad: clamp(0.75rem, 1.3vw, 1.25rem); /* inset from the screen edge */
+    --bar: 2.75rem; /* the header strip */
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
