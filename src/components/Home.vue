@@ -16,7 +16,7 @@
             </nav>
         </header>
 
-        <main class="stage" :class="{ lit: active }">
+        <main class="stage">
             <img
                 class="ph rest"
                 :src="home.photo.src"
@@ -46,6 +46,8 @@
                     <button
                         v-else
                         type="button"
+                        :class="{ on: active === part.section }"
+                        :style="{ '--hl': byId[part.section].light }"
                         @mouseenter="active = part.section"
                         @mouseleave="active = null"
                         @focus="active = part.section"
@@ -62,22 +64,54 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { home, sections, site } from '../content'
 
 const emit = defineEmits(['open'])
 
-const active = ref(null) // the id of the section whose word is hovered or focused
+const byId = Object.fromEntries(sections.map((section) => [section.id, section]))
+const active = ref(null) // the id of the section whose word is selected
 const ready = ref(false)
-const credit = computed(
-    () => sections.find((section) => section.id === active.value)?.photo ?? home.photo
-)
+const credit = computed(() => byId[active.value]?.photo ?? home.photo)
+
+// Without hover (phones, tablets), the sections take turns: every few seconds the next section's
+// photo comes up and its word lights up in the section's colour. It holds still under reduced
+// motion and while the tab is hidden.
+const CYCLE_MS = 3500
+const touch = matchMedia('(hover: none)')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let timer = null
+
+function next() {
+    if (document.hidden) return
+    const i = sections.findIndex((section) => section.id === active.value)
+    active.value = sections[(i + 1) % sections.length].id
+}
+function startCycle() {
+    stopCycle()
+    if (ready.value && touch.matches && !reducedMotion.matches) timer = setInterval(next, CYCLE_MS)
+}
+function stopCycle() {
+    clearInterval(timer)
+    timer = null
+}
 
 onMounted(() => {
     const idle = () =>
-        (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 300)))(() => (ready.value = true))
+        (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 300)))(() => {
+            ready.value = true
+            startCycle()
+        })
     if (document.readyState === 'complete') idle()
     else addEventListener('load', idle, { once: true })
+    touch.addEventListener('change', startCycle)
+    reducedMotion.addEventListener('change', startCycle)
+})
+
+onUnmounted(() => {
+    stopCycle()
+    touch.removeEventListener('change', startCycle)
+    reducedMotion.removeEventListener('change', startCycle)
 })
 </script>
 
@@ -160,7 +194,12 @@ h1 button {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.14em;
 }
-.lit h1 button:is(:hover, :focus-visible) {
+/* The selected word takes its section's colour: the same colour the section's items light up in */
+h1 button {
+    transition: color 0.4s;
+}
+h1 button.on {
+    color: var(--hl);
     text-decoration-thickness: 3px;
 }
 h1 button:focus-visible {
