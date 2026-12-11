@@ -7,28 +7,19 @@
         @close="onClose"
     >
         <template v-if="section">
-            <!-- The highlighted item's photo, and its screenshot when it has one -->
+            <!-- The highlighted item's photo -->
             <div class="pics">
-                <template v-for="(item, i) in section.items" :key="i">
-                    <img
-                        class="ph"
-                        :class="{ on: i === active }"
-                        :src="item.photo.src"
-                        :srcset="item.photo.srcset"
-                        sizes="(max-width: 47.99rem) 100vw, 60vw"
-                        alt=""
-                        decoding="async"
-                    />
-                    <img
-                        v-if="item.shot"
-                        class="shot"
-                        :class="{ on: i === active }"
-                        :src="item.shot"
-                        :alt="`Screenshot: ${item.head}`"
-                        :aria-hidden="i === active ? null : 'true'"
-                        decoding="async"
-                    />
-                </template>
+                <img
+                    v-for="(item, i) in section.items"
+                    :key="i"
+                    class="ph"
+                    :class="{ on: i === active }"
+                    :src="item.photo.src"
+                    :srcset="item.photo.srcset"
+                    sizes="(max-width: 47.99rem) 100vw, 60vw"
+                    alt=""
+                    decoding="async"
+                />
             </div>
 
             <div ref="list" class="list">
@@ -129,21 +120,7 @@ defineExpose({ open })
     opacity: 0;
     transition: opacity 0.5s;
 }
-.shot {
-    position: absolute;
-    left: 50%;
-    top: 46%;
-    width: min(78%, 60rem);
-    max-height: 72%;
-    object-fit: cover;
-    object-position: left top;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 1.5rem 4rem #0009;
-    opacity: 0;
-    transition: opacity 0.5s;
-}
-.ph.on,
-.shot.on {
+.ph.on {
     opacity: 1;
 }
 
@@ -189,11 +166,6 @@ h2 {
 @media (max-width: 47.99rem) {
     .screen[open] {
         grid-template: 34dvh minmax(0, 1fr) / 1fr;
-    }
-    .shot {
-        top: 50%;
-        width: 86%;
-        max-height: 82%;
     }
     h2 {
         padding-bottom: 1rem;

@@ -1,11 +1,5 @@
 // Every piece of copy, every link, every project and every photo on the site lives here.
 // Components only lay it out, so a content change is a one-file change.
-import kLineImage from './assets/K_Line_Inbound.webp'
-import climateImage from './assets/climate-change-world-map.webp'
-import co2Image from './assets/CO2_visual.webp'
-import peterPaigeImage from './assets/peter-paige-screenshot.webp'
-import bakesImage from './assets/438-bakes-screenshot.webp'
-import epsteinEdImage from './assets/epstein-ed-screenshot.webp'
 
 const resume = '/resume.pdf'
 const email = 'morganhtrotter@gmail.com'
@@ -82,7 +76,7 @@ const project = (p) => ({
 // The sections, in the sentence's order. Each opens as its own screen: a photo on the left,
 // every item on the right. dark/light is the section's colour pair, used for the highlighted item.
 // Item fields: title, sub (the line under it), and then whichever apply: kicker, head, body, more,
-// facts, skills, tags, links, and shot (a screenshot shown over the photo).
+// facts, skills, tags and links.
 export const sections = [
     {
         id: 'exp',
@@ -129,7 +123,6 @@ export const sections = [
                 title: 'K Line',
                 sub: 'Freelance — Turner Engineering',
                 photo: photos.traffic,
-                shot: kLineImage,
                 head: 'Cut manual signal-timing review to a visual delay map',
                 body: 'D3.js visualization of SFMTA K-Line vehicle movement, built from a historical snapshot of 511.org data, surfacing where inbound trains lose the most time at intersections.',
                 tags: ['Vue 3', 'React', 'D3.js', 'Node.js', 'GitHub Actions'],
@@ -140,7 +133,6 @@ export const sections = [
                 title: 'Greenhouse gas',
                 sub: 'Personal Project',
                 photo: photos.wildfire,
-                shot: climateImage,
                 head: 'Built a multi-dataset toolkit for understanding global warming',
                 body: 'Climate change is widely acknowledged, but its scale and distribution are harder to grasp. This site brings together multiple datasets, chart types, and interactive figures to help viewers build a clearer, more concrete understanding of global warming and its impacts.',
                 tags: ['D3.js', 'GeoJSON', 'SVG'],
@@ -151,7 +143,6 @@ export const sections = [
                 title: 'CO₂',
                 sub: 'UCSC Capstone',
                 photo: photos.smoke,
-                shot: co2Image,
                 head: 'Made 50 years of global CO2 data explorable in one view',
                 body: 'Built as I was learning D3.js for this capstone course. This bubble-chart dashboard over Global Carbon Atlas data supports year-over-year comparison, with color-coded emission deltas by country and continent.',
                 tags: ['D3.js', 'Express', 'SVG'],
@@ -172,7 +163,6 @@ export const sections = [
                 title: 'Peter Paige',
                 sub: 'Freelance — Peter Paige',
                 photo: photos.film,
-                shot: peterPaigeImage,
                 head: 'Built a press-facing portfolio site for a TV writer, director, and showrunner',
                 body: 'Vue 3 site profiling a television creator’s work — directing reel, series credits (The Fosters, Good Trouble, Station 19), and a filmography section — giving industry contacts a clean, current landing page.',
                 tags: ['Vue 3', 'Vite', 'CSS3', 'GitHub Actions', 'Cloudflare'],
@@ -183,7 +173,6 @@ export const sections = [
                 title: '438 Bakes',
                 sub: 'Personal Business — 438 Bakes',
                 photo: photos.bakery,
-                shot: bakesImage,
                 head: 'Built an ordering site for a home bakery my partner and I are starting',
                 body: 'Vue 3 site for 438 Bakes with a browsable menu (pricing, ingredients, allergens) and an order builder that composes a pre-filled email — a lightweight storefront with no backend to run.',
                 tags: ['Vue 3', 'Vite', 'CSS3', 'GitHub Actions'],
@@ -194,7 +183,6 @@ export const sections = [
                 title: 'Epstein Ed',
                 sub: 'Freelance — Lisa Epstein',
                 photo: photos.pencils,
-                shot: epsteinEdImage,
                 head: 'One of my earliest sites, built for an independent educational therapist',
                 body: 'React site outlining an educational therapist’s services, background, and contact info. Built early in my development with Create React App and React Router — still live years later.',
                 tags: ['React', 'React Router', 'CSS3'],
